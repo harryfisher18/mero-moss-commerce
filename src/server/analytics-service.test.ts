@@ -88,4 +88,45 @@ describe("AnalyticsService", () => {
         .run(),
     ).toThrow();
   });
+
+  it("exports every recorded event oldest first, with the facts each one has", () => {
+    service.record("s1", { name: "view_item", productId: "prod_lamp" });
+    service.record("s1", { name: "add_to_cart", productId: "prod_lamp", quantity: 2 });
+    service.record("s1", { name: "purchase", value: money(29600, "USD") });
+    const { events, truncated } = service.exportEvents();
+    expect(truncated).toBe(false);
+    expect(events).toEqual([
+      {
+        createdAt: "2026-11-08T12:00:00.000Z",
+        sessionId: "s1",
+        name: "view_item",
+        productId: "prod_lamp",
+        quantity: null,
+        value: null,
+      },
+      {
+        createdAt: "2026-11-08T12:00:01.000Z",
+        sessionId: "s1",
+        name: "add_to_cart",
+        productId: "prod_lamp",
+        quantity: 2,
+        value: null,
+      },
+      {
+        createdAt: "2026-11-08T12:00:02.000Z",
+        sessionId: "s1",
+        name: "purchase",
+        productId: null,
+        quantity: null,
+        value: money(29600, "USD"),
+      },
+    ]);
+  });
+
+  it("limits the export like the report, keeping the most recent events", () => {
+    for (const session of ["s1", "s2", "s3"]) service.record(session, { name: "view_item" });
+    const { events, truncated } = service.exportEvents(2);
+    expect(truncated).toBe(true);
+    expect(events.map((e) => e.sessionId)).toEqual(["s2", "s3"]);
+  });
 });

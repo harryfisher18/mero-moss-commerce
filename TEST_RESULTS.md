@@ -4,15 +4,15 @@ What has actually been run against Mero & Moss, and what those runs do not prove
 
 ## Latest full run
 
-Run on 2026-12-01 on Windows, on the branch for issue #84, based on `8399dc6`.
+Run on 2026-12-01 on Windows, on the branch for issue #85, based on `2e2797d`.
 
 | Command             | What it covers                                         | Result                                   |
 | ------------------- | ------------------------------------------------------ | ---------------------------------------- |
 | `npm run lint`      | ESLint and Prettier                                    | Pass                                     |
 | `npm run typecheck` | Strict TypeScript                                      | Pass                                     |
-| `npm test`          | Domain rules and integration tests against real SQLite | Pass, 381 tests in 41 files              |
+| `npm test`          | Domain rules and integration tests against real SQLite | Pass, 389 tests in 42 files              |
 | `npm run build`     | Production build                                       | Pass                                     |
-| `npm run test:e2e`  | Playwright, Chromium on desktop and mobile emulation   | Pass, 146 tests (73 specs on 2 projects) |
+| `npm run test:e2e`  | Playwright, Chromium on desktop and mobile emulation   | Pass, 150 tests (75 specs on 2 projects) |
 
 The browser tests cover the four mandatory journeys, the demo tour in [DEMO_TOUR.md](DEMO_TOUR.md), and the accessibility scans below.
 

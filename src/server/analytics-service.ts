@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { ExportedEvent } from "@/domain/analytics/csv";
 import {
   computeFunnel,
   FUNNEL_STEPS,
@@ -39,6 +40,15 @@ const eventRow = z.object({
   name: z.enum(FUNNEL_STEPS),
   created_at: z.string(),
 });
+const exportRow = z.object({
+  session_id: z.string(),
+  name: z.enum(FUNNEL_STEPS),
+  product_id: z.string().nullable(),
+  quantity: z.number().int().nullable(),
+  value_minor: z.number().int().nullable(),
+  currency: z.enum(SUPPORTED_CURRENCIES).nullable(),
+  created_at: z.string(),
+});
 const valueRow = z.object({ currency: z.enum(SUPPORTED_CURRENCIES), total: z.number().int() });
 
 export class AnalyticsService {
@@ -63,6 +73,36 @@ export class AnalyticsService {
         (event.value?.currency ?? null) as CurrencyCode | null,
         this.now(),
       );
+  }
+
+  /**
+   * The recorded events, oldest first, for CSV export. Uses the same limit as the report,
+   * so an export never covers more than the funnel on the page.
+   */
+  exportEvents(limit = REPORT_EVENT_LIMIT): { events: ExportedEvent[]; truncated: boolean } {
+    const rows = this.db
+      .prepare(
+        `SELECT session_id, name, product_id, quantity, value_minor, currency, created_at
+         FROM analytics_events ORDER BY id DESC LIMIT ?`,
+      )
+      .all(limit + 1)
+      .map((raw) => exportRow.parse(raw));
+    const truncated = rows.length > limit;
+    const events = rows
+      .slice(0, limit)
+      .reverse()
+      .map((row) => ({
+        createdAt: row.created_at,
+        sessionId: row.session_id,
+        name: row.name,
+        productId: row.product_id,
+        quantity: row.quantity,
+        value:
+          row.value_minor !== null && row.currency !== null
+            ? money(row.value_minor, row.currency)
+            : null,
+      }));
+    return { events, truncated };
   }
 
   report(limit = REPORT_EVENT_LIMIT): AnalyticsReport {
