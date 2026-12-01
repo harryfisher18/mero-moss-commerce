@@ -12,7 +12,8 @@ export default function ProductsPage() {
     <>
       <h1 className="font-serif text-3xl">Products</h1>
       <p className="mt-1 text-sm text-muted">
-        Demo catalog. Edits to price, stock, copy and status apply to the storefront immediately.
+        Demo catalog. Edits to price, stock, copy and status are previewed first, then reach the
+        storefront when you publish them.
       </p>
       <Suspense fallback={<p className="mt-8 text-muted">Loading products…</p>}>
         <ProductsTable />

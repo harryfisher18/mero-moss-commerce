@@ -4,6 +4,21 @@ Newest entries first. Every `/pr-test` cycle adds one entry: date, issue, summar
 
 ---
 
+## 2026-12-01: Issue #84, catalog health check
+
+- **Previous cycle:** #83 merged as `8399dc6` (PR #86) through auto-merge.
+- **Issue:** [#84](https://github.com/harryfisher18/mero-moss-commerce/issues/84), from the market refresh: most in-window briefs were about fixing and cleaning up an existing store.
+- **Implemented:**
+  - `src/domain/merchant/catalog-health.ts` (pure, unit-tested) has three rules, each with a working fix link:
+    - Needs attention: listed products with every option sold out, and draft or archived products still holding stock (fixed in the product editor).
+    - Could be improved: listed products with no search description (fixed in Content Studio).
+  - `/admin/catalog-health` lists findings in counted groups, with no score. It is in the console menu, the axe scan, the demo tour and the tour spec.
+- **Scope change from the issue:** the "missing materials or care" rule was dropped. The console cannot edit those fields, so the finding would be a dead end, and every seeded product has them.
+- **Also fixed:** the Products page said edits "apply to the storefront immediately", which has been wrong since edits are previewed first (#59).
+- **Checks:** `npm run lint` pass · `npm run typecheck` pass · `npm test` pass (41 files, 381 tests) · `npm run build` pass · `npm run test:e2e` pass (146 tests: 73 specs × desktop/mobile), run once. It covers hiding a product in the editor, seeing the finding, following its fix link and clearing it · `next dev` smoke check pass.
+- **PR:** [#87](https://github.com/harryfisher18/mero-moss-commerce/pull/87)
+- **Next:** #85 (CSV export of the recorded funnel and events). #49 still needs a Shopify development store and token from the owner.
+
 ## 2026-12-01: Issue #83, market brief refresh
 
 - **Previous cycle:** #68 merged as `8ea3f40` (PR #82) through auto-merge.

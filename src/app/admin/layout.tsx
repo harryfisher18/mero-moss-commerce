@@ -50,6 +50,9 @@ async function SignedInNav() {
       <Link href="/admin/products" className="hover:underline">
         Products
       </Link>
+      <Link href="/admin/catalog-health" className="hover:underline">
+        Catalog health
+      </Link>
       <Link href="/admin/automations" className="hover:underline">
         Automations
       </Link>
