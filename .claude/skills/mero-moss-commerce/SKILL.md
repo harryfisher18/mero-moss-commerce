@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Mero & Moss — Claude Code Ecommerce Build Skill
 
-**Market baseline:** 2026-11-05 | **Target buyers:** US/international freelance ecommerce clients | **Implementation default:** Shopify-first, modular architecture.
+**Market baseline:** 2026-11-05, refreshed 2026-12-01 | **Target buyers:** US/international freelance ecommerce clients | **Implementation default:** Shopify-first, modular architecture.
 
 ## Mission — the buyer must recognize their own project
 
@@ -42,7 +42,7 @@ Always inspect the repository and current git status before changes. Do not over
 
 ## 1. Demand assessment — do not confuse fastest growth with highest job volume
 
-Read `references/MARKET_BRIEF_2026-11-05.md` and `references/CLIENT_BRIEF_TO_FEATURE_MATRIX.md`.
+Read `references/MARKET_BRIEF_2026-11-05.md`, its refresh `references/MARKET_BRIEF_2026-12-01.md`, and `references/CLIENT_BRIEF_TO_FEATURE_MATRIX.md`. The 2026-12-01 refresh sampled only four in-window postings, so it adds two recurring brief types (fixing and cleaning up an existing store, and getting tracking data into dashboards) without changing the priorities below.
 
 - Upwork's Feb 2026 study ranks **Ecommerce Website Development** among top ten coding/web development skills by measured freelancer earnings; **AI Integration +178%** and **AI Chatbot Development +71%** are fastest-growing skills in that category. Its data measures **US-origin contracted earnings during 2025** against 2024, not November 2026 counts, and not Shopify-only percentages.
 - Recent direct buyer briefs include Shopify theme redesign/mobile CRO and speed, genuine new store functionality, AI-enabled product/SEO content with approvals, live-catalog AI assistants, order/CRM/marketing integrations, and tracking QA.

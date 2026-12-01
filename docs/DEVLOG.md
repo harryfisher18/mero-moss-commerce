@@ -4,6 +4,21 @@ Newest entries first. Every `/pr-test` cycle adds one entry: date, issue, summar
 
 ---
 
+## 2026-12-01: Issue #83, market brief refresh
+
+- **Previous cycle:** #68 merged as `8ea3f40` (PR #82) through auto-merge.
+- **Preflight note:** the `gh` CLI's active account had changed to another logged-in account. It was switched back to harryfisher18 before any GitHub action. The git identity and remote were unchanged.
+- **Issue:** [#83](https://github.com/harryfisher18/mero-moss-commerce/issues/83), refreshing the demand evidence through the product skill's research mode, now that every acceptance gate is met.
+- **Method:** Upwork public job pages from web search on 2026-12-01, with six fixed queries, counting only client postings dated 2026-11-06 to 2026-12-01. **Four** qualified. The full method and limits are in the new brief. No frequency or ranking claims are made.
+- **Written:**
+  - `.claude/skills/mero-moss-commerce/references/MARKET_BRIEF_2026-12-01.md` (the 2026-11-05 baseline is kept).
+  - `SKILL.md` now points to the refresh. Its priority table is unchanged, because the sample is too small to justify changing it.
+  - The buyer-to-feature matrix is unchanged until the new features exist.
+- **Findings:** three of the four postings were about fixing, updating or cleaning up an existing store. A GA4 and Looker Studio brief, outside the window, asked for tracking data in dashboards. The checkout extensibility claims for Shopify Winter '26 came only from disagreeing secondary sources, so they are recorded as unverified.
+- **Opened:** #84 (catalog health check) and #85 (CSV export of the recorded funnel and events).
+- **Checks:** `npm run lint`, `npm run typecheck` and `npm test` ran locally. Only Markdown changed, so the build and E2E were left to CI on the PR, to keep the machine load down.
+- **Next:** #84, then #85. #49 still needs a Shopify development store and token from the owner.
+
 ## 2026-11-25: Issue #68, record demo resets
 
 - **Previous cycle:** #67 merged as `ee8d6b8` (PR #81) through auto-merge.
