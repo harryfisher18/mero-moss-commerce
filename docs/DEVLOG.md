@@ -17,6 +17,7 @@ Newest entries first. Every `/pr-test` cycle adds one entry: date, issue, summar
 - **Findings:** three of the four postings were about fixing, updating or cleaning up an existing store. A GA4 and Looker Studio brief, outside the window, asked for tracking data in dashboards. The checkout extensibility claims for Shopify Winter '26 came only from disagreeing secondary sources, so they are recorded as unverified.
 - **Opened:** #84 (catalog health check) and #85 (CSV export of the recorded funnel and events).
 - **Checks:** `npm run lint`, `npm run typecheck` and `npm test` ran locally. Only Markdown changed, so the build and E2E were left to CI on the PR, to keep the machine load down.
+- **PR:** [#86](https://github.com/harryfisher18/mero-moss-commerce/pull/86)
 - **Next:** #84, then #85. #49 still needs a Shopify development store and token from the owner.
 
 ## 2026-11-25: Issue #68, record demo resets
