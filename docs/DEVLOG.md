@@ -16,6 +16,7 @@ Newest entries first. Every `/pr-test` cycle adds one entry: date, issue, summar
 - **Scope change from the issue:** the "missing materials or care" rule was dropped. The console cannot edit those fields, so the finding would be a dead end, and every seeded product has them.
 - **Also fixed:** the Products page said edits "apply to the storefront immediately", which has been wrong since edits are previewed first (#59).
 - **Checks:** `npm run lint` pass · `npm run typecheck` pass · `npm test` pass (41 files, 381 tests) · `npm run build` pass · `npm run test:e2e` pass (146 tests: 73 specs × desktop/mobile), run once. It covers hiding a product in the editor, seeing the finding, following its fix link and clearing it · `next dev` smoke check pass.
+- **PR:** [#87](https://github.com/harryfisher18/mero-moss-commerce/pull/87)
 - **Next:** #85 (CSV export of the recorded funnel and events). #49 still needs a Shopify development store and token from the owner.
 
 ## 2026-12-01: Issue #83, market brief refresh
