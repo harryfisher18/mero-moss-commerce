@@ -62,6 +62,7 @@ These are all in the console menu.
 - **Lifecycle:** journeys, previews and consent. Tick the optional email box at checkout to see one.
 - **Requests:** questions sent through the advisor's **Talk to a person** form.
 - **Integrations:** what the store is really connected to.
+- **Catalog health:** problems in the catalog right now, each linked to where it can be fixed.
 - **Settings:** storefront branding with a live preview, which settings are set (never their values), and a demo reset.
 
 In the store itself, **Help** in the header answers common questions, quoting the stored policies. In **Products**, any edit is previewed with its effect on the storefront before you publish it.

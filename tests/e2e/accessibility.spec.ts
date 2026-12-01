@@ -98,6 +98,7 @@ test.describe("accessibility (axe, WCAG A and AA)", () => {
       "/admin/integrations",
       "/admin/analytics",
       "/admin/settings",
+      "/admin/catalog-health",
       "/admin/upgrade-lab",
       "/admin/upgrade-lab?lab=discovery&q=storage",
       "/admin/upgrade-lab?lab=orders",
