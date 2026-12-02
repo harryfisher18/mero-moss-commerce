@@ -34,7 +34,8 @@ const addForm = (page: Page) => page.locator("[data-testid=add-to-cart]:visible"
 const checkoutForm = (page: Page) => page.locator("[data-testid=checkout-form]:visible");
 
 async function addToCart(page: Page, path: string, quantity: number) {
-  await page.goto(path);
+  // The previous step may have been a cart change, so this navigation can race its refresh.
+  await gotoAfterCartChange(page, path);
   await addForm(page).getByLabel("Quantity").fill(String(quantity));
   await addForm(page).getByRole("button", { name: "Add to cart" }).click();
   await expect(addForm(page).getByRole("status")).toContainText("Added to your cart.");

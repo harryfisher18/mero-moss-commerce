@@ -12,6 +12,7 @@ Newest entries first. Every `/pr-test` cycle adds one entry: date, issue, summar
 - **Fix (tests only):** `gotoAfterCartChange` in `tests/e2e/helpers.ts` retries a navigation up to twice, only on WebKit's "is interrupted by another navigation" error. Every other failure still fails, and no assertion changed. It is used at the six navigations that directly follow a cart change.
 - **#90 root cause:** `cart.spec.ts`, `checkout.spec.ts` and `product.spec.ts` opened `.data/e2e.db` without `busy_timeout`, unlike the shared helper. Their writes failed at once whenever the server held the write lock. It reproduced 3 out of 3 in a repeated WebKit run, and 0 out of 3 with the 5 s wait.
 - **Checks:** `npm run lint` pass · `npm run typecheck` pass · `npm test` pass (394 tests) · `npm run build` pass. WebKit storefront stress (`--repeat-each=3`): 42 of 42. Full `npm run test:e2e`: 179 of 179 on three projects. App code unchanged.
+- **PR CI round 2:** one more WebKit failure of the same kind. A navigation to the product page itself was interrupted, inside the local addToCart helpers in cart.spec and checkout.spec, whose first step can follow an earlier cart change. Those helpers, and the shared addToCart, now navigate through gotoAfterCartChange too. The affected specs then passed 98 of 98 locally (twice on all projects).
 - **PR:** [#93](https://github.com/harryfisher18/mero-moss-commerce/pull/93)
 - **Next:** #49 still needs a Shopify development store and token from the owner. The next direction is the owner's call.
 
