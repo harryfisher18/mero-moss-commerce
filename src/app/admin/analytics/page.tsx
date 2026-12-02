@@ -126,6 +126,16 @@ async function Report() {
               {report.truncated ? ", using the most recent events only" : ""}.
             </p>
           )}
+          <p className="mt-4 text-sm" data-testid="analytics-downloads">
+            Download as CSV for a spreadsheet or reporting tool (demo-session data):{" "}
+            <a href="/admin/analytics/funnel.csv" download className="underline underline-offset-2">
+              Funnel
+            </a>{" "}
+            ·{" "}
+            <a href="/admin/analytics/events.csv" download className="underline underline-offset-2">
+              Recorded events
+            </a>
+          </p>
         </>
       )}
 
