@@ -4,7 +4,7 @@ What has actually been run against Mero & Moss, and what those runs do not prove
 
 ## Latest full run
 
-Run on 2026-12-02 on Windows, on the branch for issue #89, based on `9bcfbdf`.
+Run on 2026-12-02 on Windows, on the branch for issue #92, based on `44ce018`.
 
 | Command             | What it covers                                                                      | Result                                                                    |
 | ------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |

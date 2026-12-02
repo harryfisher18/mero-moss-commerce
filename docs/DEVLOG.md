@@ -4,6 +4,18 @@ Newest entries first. Every `/pr-test` cycle adds one entry: date, issue, summar
 
 ---
 
+## 2026-12-02: Issues #92 and #90, E2E stability on WebKit and the database lock
+
+- **Previous cycle:** #89 merged as `44ce018` (PR #91). Its PR checks passed, but **main CI then failed**: 2 WebKit storefront tests failed and 1 was flaky with "navigation interrupted". That made it this cycle's top priority. Opened [#92](https://github.com/harryfisher18/mero-moss-commerce/issues/92) (P0).
+- **Cause:** a successful cart change calls router.refresh(). WebKit cancels a page.goto started while that soft refresh of the same page commits. The header-count wait added in #91 narrowed the window but did not close it.
+- **Tried and reverted:** calling refresh() from next/cache in the cart Server Actions, so the refresh would come back in the action's own response. On this setup (Next 16.4, Cache Components) the streamed cart sections were **not** re-rendered: after a quantity update the subtotal stayed at its old value on both Chromium and WebKit. Reverted, with the client refresh kept.
+- **Fix (tests only):** `gotoAfterCartChange` in `tests/e2e/helpers.ts` retries a navigation up to twice, only on WebKit's "is interrupted by another navigation" error. Every other failure still fails, and no assertion changed. It is used at the six navigations that directly follow a cart change.
+- **#90 root cause:** `cart.spec.ts`, `checkout.spec.ts` and `product.spec.ts` opened `.data/e2e.db` without `busy_timeout`, unlike the shared helper. Their writes failed at once whenever the server held the write lock. It reproduced 3 out of 3 in a repeated WebKit run, and 0 out of 3 with the 5 s wait.
+- **Checks:** `npm run lint` pass · `npm run typecheck` pass · `npm test` pass (394 tests) · `npm run build` pass. WebKit storefront stress (`--repeat-each=3`): 42 of 42. Full `npm run test:e2e`: 179 of 179 on three projects. App code unchanged.
+- **PR CI round 2:** one more WebKit failure of the same kind. A navigation to the product page itself was interrupted, inside the local addToCart helpers in cart.spec and checkout.spec, whose first step can follow an earlier cart change. Those helpers, and the shared addToCart, now navigate through gotoAfterCartChange too. The affected specs then passed 98 of 98 locally (twice on all projects).
+- **PR:** [#93](https://github.com/harryfisher18/mero-moss-commerce/pull/93)
+- **Next:** #49 still needs a Shopify development store and token from the owner. The next direction is the owner's call.
+
 ## 2026-12-02: Issue #89, WebKit (iPhone) E2E, and Safari losing cookies on local production builds
 
 - **Previous cycle:** #85 merged as `9bcfbdf` (PR #88) through auto-merge, after a test race fix.

@@ -27,7 +27,8 @@ export const visible = (page: Page, testId: string) =>
   page.locator(`[data-testid=${testId}]:visible`);
 
 export async function addToCart(page: Page, path: string, quantity: number) {
-  await page.goto(path);
+  // The previous step may have been a cart change, so this navigation can race its refresh.
+  await gotoAfterCartChange(page, path);
   // The header count streams in; note it before adding.
   const headerCart = page.locator('header a[href="/cart"][aria-label]:visible');
   await expect(headerCart).toHaveCount(1);
@@ -72,4 +73,23 @@ export async function signInAsMerchant(page: Page, path = "/admin/orders") {
   await form.getByRole("button", { name: "Sign in" }).click();
   // Wait for the post-login redirect so the session cookie exists before the next step.
   await expect(page).not.toHaveURL(/\/admin\/login/);
+}
+
+/**
+ * Navigates right after a cart change. A successful cart action refreshes the current route
+ * with router.refresh(), and WebKit reports a navigation started while that soft refresh
+ * commits as "interrupted by another navigation" to the same page. Only that case is
+ * retried; every other failure still fails the test, and the assertions are unchanged.
+ */
+export async function gotoAfterCartChange(page: Page, path: string): Promise<void> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await page.goto(path);
+      return;
+    } catch (error) {
+      const interrupted =
+        error instanceof Error && error.message.includes("is interrupted by another navigation");
+      if (!interrupted || attempt >= 3) throw error;
+    }
+  }
 }

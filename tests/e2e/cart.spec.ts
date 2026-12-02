@@ -1,5 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
 import { expect, type Page, test } from "@playwright/test";
+import { gotoAfterCartChange } from "./helpers";
 
 const E2E_DB_PATH = ".data/e2e.db";
 
@@ -9,6 +10,9 @@ const addForm = (page: Page) => page.locator("[data-testid=add-to-cart]:visible"
 
 function setInventory(variantId: string, quantity: number) {
   const db = new DatabaseSync(E2E_DB_PATH);
+  // The server writes concurrently (analytics beacons, the outbox), so wait for its lock
+  // like tests/e2e/helpers.ts does, instead of failing at once with "database is locked".
+  db.exec("PRAGMA busy_timeout = 5000;");
   try {
     db.prepare("UPDATE variants SET inventory_quantity = ? WHERE id = ?").run(quantity, variantId);
   } finally {
@@ -17,7 +21,8 @@ function setInventory(variantId: string, quantity: number) {
 }
 
 async function addToCart(page: Page, path: string, quantity: number) {
-  await page.goto(path);
+  // The previous step may have been a cart change, so this navigation can race its refresh.
+  await gotoAfterCartChange(page, path);
   await addForm(page).getByLabel("Quantity").fill(String(quantity));
   await addForm(page).getByRole("button", { name: "Add to cart" }).click();
 }
@@ -104,7 +109,7 @@ test.describe("cart", () => {
 
     setInventory(variant, 1);
     try {
-      await page.goto("/cart");
+      await gotoAfterCartChange(page, "/cart");
       const line = page.locator("[data-testid=cart-line]:visible");
       await expect(line).toContainText("Only 1 available now.");
       await expect(line.getByTestId("line-total")).toHaveText("$26.00");
