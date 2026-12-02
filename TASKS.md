@@ -62,6 +62,7 @@ Legend: `[x]` merged · `[ ]` not done · `(#n)` GitHub issue
 - [x] Run the storefront E2E specs on WebKit (iPhone Safari engine) (#89)
 - [x] Intermittent 'database is locked' in local E2E runs (#90)
 - [x] main E2E: add-to-cart client refresh races the next navigation on WebKit (#92)
+- [x] Keyboard-only shopper journey with visible focus at every stop (#94)
 - [ ] Verify the Shopify adapter against an authorized development store (#49, blocked: needs a store and credentials from the owner)
 
 ## Mandatory journeys (acceptance gates)
