@@ -14,6 +14,7 @@ Newest entries first. Every `/pr-test` cycle adds one entry: date, issue, summar
   - Route handlers `/admin/analytics/funnel.csv` and `/admin/analytics/events.csv`. They re-check the merchant session (401 otherwise), send no-store, and use demo-labelled file names.
   - Download links on the Analytics page.
 - **Checks:** `npm run lint` pass · `npm run typecheck` pass · `npm test` pass (42 files, 389 tests) · `npm run build` pass · `npm run test:e2e` pass (150 tests: 75 specs × desktop/mobile), run once. It covers clicking the real download link, the funnel file matching the page, the events file matching the database, and signed-out requests refused · `next dev` smoke check pass.
+- **CI fix:** the first CI run failed the new export test on mobile, and it was flaky on desktop. The test read the funnel rows before the merchant page had any events: the shopper view is a beacon sent after hydration, and the page rendered "No events recorded yet". The test now waits for the beacon response and for all four funnel rows before reading them. It then passed 20 of 20 locally with --repeat-each=5. The CSV code was unchanged.
 - **PR:** [#88](https://github.com/harryfisher18/mero-moss-commerce/pull/88)
 - **Next:** both issues from the market refresh are done. #49 still needs a Shopify development store and token from the owner. The next direction is the owner's call: give priorities, or run another market refresh once more postings are available.
 

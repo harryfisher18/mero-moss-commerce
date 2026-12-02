@@ -23,18 +23,25 @@ test.describe("analytics CSV export", () => {
     page,
   }) => {
     // A shopper visit, so there is at least one recorded event to export.
+    // The view is reported by a beacon after hydration, so wait for the server to accept it.
+    const beacon = page.waitForResponse(
+      (response) =>
+        response.url().endsWith("/api/analytics") && response.request().method() === "POST",
+    );
     await page.goto("/products/felt-desk-mat");
-    await page.waitForLoadState("networkidle");
+    expect((await beacon).ok()).toBe(true);
 
     await signInAsMerchant(page, "/admin/analytics");
-    const pageSessions = await page
-      .locator("[data-testid=funnel-row]:visible")
-      .evaluateAll((rows) =>
-        rows.map((row) => [
-          row.getAttribute("data-step"),
-          row.querySelector("[data-testid=funnel-sessions]")?.textContent?.trim(),
-        ]),
-      );
+    // The report streams in after the page shell; evaluateAll does not wait, so wait for
+    // all four funnel steps before reading them.
+    const funnelRows = page.locator("[data-testid=funnel-row]:visible");
+    await expect(funnelRows).toHaveCount(4);
+    const pageSessions = await funnelRows.evaluateAll((rows) =>
+      rows.map((row) => [
+        row.getAttribute("data-step"),
+        row.querySelector("[data-testid=funnel-sessions]")?.textContent?.trim(),
+      ]),
+    );
 
     // The link on the page really downloads the file.
     const downloads = visible(page, "analytics-downloads");
