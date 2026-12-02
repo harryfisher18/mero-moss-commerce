@@ -16,6 +16,7 @@ Newest entries first. Every `/pr-test` cycle adds one entry: date, issue, summar
 - **Result:** the whole journey worked with the keyboard, with visible focus at every stop, so no app change was needed. That is reported as a pass, not a fix.
 - **Not covered:** a manual screen-reader audit. TEST_RESULTS says so.
 - **Checks:** `npm run lint` pass · `npm run typecheck` pass · `npm test` pass (394 tests) · `npm run build` pass · `npm run test:e2e` pass (181 tests on three projects), run once.
+- **PR:** [#95](https://github.com/harryfisher18/mero-moss-commerce/pull/95)
 - **Next:** #49 still needs a Shopify development store and token from the owner. The remaining documented gaps are the merchant console on WebKit, Firefox, and a manual screen-reader audit (which needs a person).
 
 ## 2026-12-02: Issues #92 and #90, E2E stability on WebKit and the database lock
