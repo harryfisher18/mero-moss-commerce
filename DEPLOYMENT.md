@@ -14,7 +14,7 @@ npm run merchant:hash -- "a-long-unique-password"
 
 - Node.js 24 or later, because it uses the built-in `node:sqlite`.
 - One long-running server with a persistent local disk. It will not work on platforms with a temporary filesystem, such as typical serverless hosting.
-- HTTPS. In production mode, session and cart cookies are marked `Secure`, so browsers reject them over plain HTTP, except on `localhost`.
+- HTTPS. Session, cart and analytics cookies are marked `Secure` on every HTTPS request (including behind a proxy that sends `X-Forwarded-Proto: https`) and for every non-local host in production mode, so browsers reject them over plain HTTP. The one exception is a production build served over plain HTTP on this machine (`localhost`, `127.0.0.1` or `[::1]`): Safari will not store `Secure` cookies there, so they are sent without it.
 
 ## Run it
 

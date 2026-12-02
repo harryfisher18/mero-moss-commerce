@@ -1,3 +1,4 @@
+import { secureCookies } from "@/server/cookie-security";
 import { randomUUID } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { z } from "zod";
@@ -24,11 +25,7 @@ async function analyticsSessionId(): Promise<string | null> {
   const existing = sessionIdSchema.safeParse(store.get(ANALYTICS_COOKIE)?.value);
   if (existing.success) return existing.data;
   const created = randomUUID();
-  store.set(
-    ANALYTICS_COOKIE,
-    created,
-    analyticsCookieOptions(process.env.NODE_ENV === "production"),
-  );
+  store.set(ANALYTICS_COOKIE, created, analyticsCookieOptions(await secureCookies()));
   return created;
 }
 

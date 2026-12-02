@@ -1,3 +1,4 @@
+import { shouldUseSecureCookies } from "@/domain/http/secure-cookies";
 import { randomUUID } from "node:crypto";
 import { type NextRequest, NextResponse } from "next/server";
 import {
@@ -71,7 +72,13 @@ export function proxy(request: NextRequest) {
       response.cookies.set(
         ANALYTICS_COOKIE,
         randomUUID(),
-        analyticsCookieOptions(process.env.NODE_ENV === "production"),
+        analyticsCookieOptions(
+          shouldUseSecureCookies({
+            forwardedProto: request.headers.get("x-forwarded-proto"),
+            host: request.headers.get("host"),
+            nodeEnv: process.env.NODE_ENV,
+          }),
+        ),
       );
     }
     return response;

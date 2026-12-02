@@ -28,10 +28,17 @@ export const visible = (page: Page, testId: string) =>
 
 export async function addToCart(page: Page, path: string, quantity: number) {
   await page.goto(path);
+  // The header count streams in; note it before adding.
+  const headerCart = page.locator('header a[href="/cart"][aria-label]:visible');
+  await expect(headerCart).toHaveCount(1);
+  const before = await headerCart.getAttribute("aria-label");
   const form = visible(page, "add-to-cart");
   await form.getByLabel("Quantity").fill(String(quantity));
   await form.getByRole("button", { name: "Add to cart" }).click();
   await expect(form.getByRole("status")).toContainText("Added to your cart.");
+  // A successful add refreshes the route. Wait for that refresh to land (the header count
+  // changes) before the caller navigates, or WebKit cancels the next navigation.
+  await expect(headerCart).not.toHaveAttribute("aria-label", before ?? "");
 }
 
 /** Completes the demo checkout from a non-empty cart and returns the order number. */

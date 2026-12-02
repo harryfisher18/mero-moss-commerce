@@ -4,15 +4,15 @@ What has actually been run against Mero & Moss, and what those runs do not prove
 
 ## Latest full run
 
-Run on 2026-12-01 on Windows, on the branch for issue #85, based on `2e2797d`.
+Run on 2026-12-02 on Windows, on the branch for issue #89, based on `9bcfbdf`.
 
-| Command             | What it covers                                         | Result                                   |
-| ------------------- | ------------------------------------------------------ | ---------------------------------------- |
-| `npm run lint`      | ESLint and Prettier                                    | Pass                                     |
-| `npm run typecheck` | Strict TypeScript                                      | Pass                                     |
-| `npm test`          | Domain rules and integration tests against real SQLite | Pass, 389 tests in 42 files              |
-| `npm run build`     | Production build                                       | Pass                                     |
-| `npm run test:e2e`  | Playwright, Chromium on desktop and mobile emulation   | Pass, 150 tests (75 specs on 2 projects) |
+| Command             | What it covers                                                                      | Result                                                                    |
+| ------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `npm run lint`      | ESLint and Prettier                                                                 | Pass                                                                      |
+| `npm run typecheck` | Strict TypeScript                                                                   | Pass                                                                      |
+| `npm test`          | Domain rules and integration tests against real SQLite                              | Pass, 394 tests in 43 files                                               |
+| `npm run build`     | Production build                                                                    | Pass                                                                      |
+| `npm run test:e2e`  | Playwright: Chromium (desktop and mobile), and WebKit (iPhone) for storefront specs | Pass, 179 tests (75 specs on Chromium × 2, 29 storefront tests on WebKit) |
 
 The browser tests cover the four mandatory journeys, the demo tour in [DEMO_TOUR.md](DEMO_TOUR.md), and the accessibility scans below.
 
@@ -100,7 +100,7 @@ Each hard acceptance gate from the product requirements, with the evidence that 
 
 - **External services:** Shopify and Claude have only been tested against stand-ins. See [INTEGRATION_STATUS.md](INTEGRATION_STATUS.md).
 - **Integration states:** the `CONFIGURED`, `CONNECTED_VERIFIED` and `ERROR` displays are covered by unit tests of their logic. The browser tests run with no credentials, so they see `DEMO` only.
-- **Browsers:** Chromium only. Safari and Firefox have not been tested.
+- **Browsers:** Chromium on desktop and mobile for every spec. WebKit, Safari's engine, with iPhone emulation for the storefront specs: the shopper journey, collections, product, cart, checkout, search, help and advisor (#89). Not covered: merchant console specs on WebKit, Firefox, and real Safari on real devices. Playwright's WebKit is close to Safari, but not identical.
 - **Assistive technology:** no manual screen-reader or keyboard audit.
 - **Load:** no load or concurrency testing beyond first-open database safety. The demo runs on SQLite on one server.
 - **Deployment:** no production deployment has been made or tested.

@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { CART_COOKIE } from "@/server/cart-session";
 import { getDatabase } from "@/server/db/client";
 import { OrderService } from "@/server/order-service";
+import { secureCookies } from "@/server/cookie-security";
 
 /**
  * The confirmation page is resolved from an httpOnly cookie holding a random token, so
@@ -18,10 +19,11 @@ export function orderService(): OrderService {
 /** Only callable from Server Actions or Route Handlers. */
 export async function completeCheckoutSession(confirmationToken: string): Promise<void> {
   const store = await cookies();
+  const secure = await secureCookies();
   store.set(LAST_ORDER_COOKIE, confirmationToken, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure,
     path: "/checkout",
     maxAge: ONE_DAY_SECONDS,
   });
