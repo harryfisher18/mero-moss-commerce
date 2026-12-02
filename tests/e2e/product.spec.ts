@@ -14,6 +14,9 @@ const option = (page: Page, name: string, value: string) =>
 
 function setProductStatus(handle: string, status: "active" | "draft") {
   const db = new DatabaseSync(E2E_DB_PATH);
+  // The server writes concurrently (analytics beacons, the outbox), so wait for its lock
+  // like tests/e2e/helpers.ts does, instead of failing at once with "database is locked".
+  db.exec("PRAGMA busy_timeout = 5000;");
   try {
     db.prepare("UPDATE products SET status = ? WHERE handle = ?").run(status, handle);
   } finally {

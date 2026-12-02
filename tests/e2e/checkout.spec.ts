@@ -1,5 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
 import { expect, type Page, test } from "@playwright/test";
+import { gotoAfterCartChange } from "./helpers";
 
 const E2E_DB_PATH = ".data/e2e.db";
 const JAR_1L = "var_mm-tk-gpj-10"; // Glass Pantry Jar, 1 L, $18.00
@@ -7,6 +8,9 @@ const CEDAR = "var_mm-ho-cdb-8"; // Cedar Drawer Blocks, $18.00
 
 function query<T>(fn: (db: DatabaseSync) => T): T {
   const db = new DatabaseSync(E2E_DB_PATH);
+  // The server writes concurrently (analytics beacons, the outbox), so wait for its lock
+  // like tests/e2e/helpers.ts does, instead of failing at once with "database is locked".
+  db.exec("PRAGMA busy_timeout = 5000;");
   try {
     return fn(db);
   } finally {
@@ -53,7 +57,7 @@ test.describe("demo checkout", () => {
     const ordersBefore = orderCount();
 
     await addToCart(page, `/products/glass-pantry-jar?variant=${JAR_1L}`, 2);
-    await page.goto("/cart");
+    await gotoAfterCartChange(page, "/cart");
     await page.getByRole("link", { name: "Continue to checkout" }).click();
     await expect(page).toHaveURL(/\/checkout$/);
 
@@ -99,7 +103,7 @@ test.describe("demo checkout", () => {
   test("invalid details show field errors and create no order", async ({ page }) => {
     const ordersBefore = orderCount();
     await addToCart(page, `/products/cedar-drawer-blocks`, 1);
-    await page.goto("/checkout");
+    await gotoAfterCartChange(page, "/checkout");
 
     const form = checkoutForm(page);
     await form.getByLabel("Email", { exact: true }).fill("not-an-email");
@@ -121,7 +125,7 @@ test.describe("demo checkout", () => {
     const ordersBefore = orderCount();
     const original = stockOf(CEDAR);
     await addToCart(page, `/products/cedar-drawer-blocks`, 2);
-    await page.goto("/checkout");
+    await gotoAfterCartChange(page, "/checkout");
     await fillShipping(page);
 
     setStock(CEDAR, 0);

@@ -1,6 +1,13 @@
 import { expect, test } from "@playwright/test";
 import { computeFunnel, type RecordedEvent } from "../../src/domain/analytics/funnel";
-import { addToCart, checkout, query, signInAsMerchant, visible } from "./helpers";
+import {
+  addToCart,
+  checkout,
+  query,
+  signInAsMerchant,
+  visible,
+  gotoAfterCartChange,
+} from "./helpers";
 
 const BIN_PATH = "/products/linen-storage-bin?variant=var_mm-ho-lsb-oat";
 
@@ -102,7 +109,7 @@ test.describe("first-party analytics", () => {
     await page.setExtraHTTPHeaders({ "Sec-GPC": "1" });
     const before = eventCount();
     await addToCart(page, BIN_PATH, 1);
-    await page.goto("/cart");
+    await gotoAfterCartChange(page, "/cart");
     expect((await context.cookies()).some((c) => c.name === "mm_sid")).toBe(false);
     expect(eventCount()).toBe(before);
   });
