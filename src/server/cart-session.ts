@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { cartItemCount } from "@/domain/commerce/cart";
 import { CartService } from "@/server/cart-service";
+import { secureCookies } from "@/server/cookie-security";
 import { getDatabase } from "@/server/db/client";
 
 /** The cart cookie holds only an opaque random id; prices and stock live on the server. */
@@ -20,7 +21,7 @@ export async function writeCartId(cartId: string): Promise<void> {
   (await cookies()).set(CART_COOKIE, cartId, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: await secureCookies(),
     path: "/",
     maxAge: THIRTY_DAYS_SECONDS,
   });

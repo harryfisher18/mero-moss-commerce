@@ -1,3 +1,4 @@
+import { secureCookies } from "@/server/cookie-security";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
@@ -43,7 +44,7 @@ export async function startMerchantSession(token: string, expiresAt: string): Pr
   (await cookies()).set(MERCHANT_COOKIE, token, {
     httpOnly: true,
     sameSite: "strict",
-    secure: process.env.NODE_ENV === "production",
+    secure: await secureCookies(),
     path: "/",
     expires: new Date(expiresAt),
   });

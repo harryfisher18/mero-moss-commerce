@@ -4,6 +4,16 @@ Newest entries first. Every `/pr-test` cycle adds one entry: date, issue, summar
 
 ---
 
+## 2026-12-02: Issue #89, WebKit (iPhone) E2E, and Safari losing cookies on local production builds
+
+- **Previous cycle:** #85 merged as `9bcfbdf` (PR #88) through auto-merge, after a test race fix.
+- **Selection:** the only open issue, #49, is still blocked on the owner. `TEST_RESULTS.md` listed "Chromium only, Safari not tested" as a coverage gap, and the storefront is mobile-first. Opened [#89](https://github.com/harryfisher18/mero-moss-commerce/issues/89).
+- **Implemented:** a `mobile-webkit` Playwright project (iPhone 15 emulation) running the eight storefront specs. CI installs WebKit as well.
+- **Bug found and fixed:** on the first WebKit run, 7 of 29 tests failed. The cart showed "0 items" right after adding, and checkout and sign-in broke. Cookies were marked `Secure` whenever `NODE_ENV` was production, including for `next start` over plain `http://localhost`. Chromium accepts that, but WebKit and Safari drop the cookies. This affected anyone running the production build locally in Safari, as E2E and `npm run perf` do. The new pure rule `shouldUseSecureCookies` (`src/domain/http/secure-cookies.ts`, unit-tested) keeps `Secure` on HTTPS and on every non-local production host, and drops it only for loopback over plain HTTP. All five cookie writes use it: cart, checkout confirmation, merchant session, and analytics in both the server and the proxy. After the fix, all 29 WebKit tests passed.
+- **Unrelated flake:** one full run failed one desktop checkout test with "database is locked". The same spec passed on all three projects on rerun. The same error was seen once in #57. Opened #90 to find the root cause, instead of raising timeouts.
+- **Checks:** `npm run lint` pass · `npm run typecheck` pass · `npm test` pass (43 files, 394 tests) · `npm run build` pass. `npm run test:e2e` (179 tests on three projects): 178 passed and 1 failed on the first full run (the #90 lock). The checkout spec then passed on all projects.
+- **Next:** #90 (the lock). #49 still needs a Shopify development store and token from the owner.
+
 ## 2026-12-01: Issue #85, analytics CSV export
 
 - **Previous cycle:** #84 merged as `2e2797d` (PR #87) through auto-merge.
