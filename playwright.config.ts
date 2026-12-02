@@ -32,7 +32,12 @@ export default defineConfig({
   },
   projects: [
     { name: "desktop-chromium", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile-chromium", use: { ...devices["Pixel 7"] } },
+    // The keyboard-only journey is a desktop concern: phones have no Tab key.
+    {
+      name: "mobile-chromium",
+      use: { ...devices["Pixel 7"] },
+      testIgnore: ["keyboard-journey.spec.ts"],
+    },
     // Safari's engine on an iPhone. Storefront specs only: these are the pages iPhone shoppers
     // use, and running everything a third time would double the E2E time for little gain.
     {

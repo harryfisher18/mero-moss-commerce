@@ -4,6 +4,21 @@ Newest entries first. Every `/pr-test` cycle adds one entry: date, issue, summar
 
 ---
 
+## 2026-12-02: Issue #94, keyboard-only shopper journey
+
+- **Previous cycle:** #92 and #90 merged as `560b866` (PR #93) through auto-merge. Main CI then passed all three jobs.
+- **Selection:** the only open issue, #49, is blocked on the owner. `CLAUDE.md` requires keyboard navigation and visible focus, and TEST_RESULTS listed "no keyboard audit" as a gap. Opened [#94](https://github.com/harryfisher18/mero-moss-commerce/issues/94).
+- **Implemented:** `tests/e2e/keyboard-journey.spec.ts`.
+  - It goes home, to the Travel category, the Silk Sleep Mask, the Charcoal option, a quantity of 2, Add to cart, View cart, checkout, every field (the state picked by typing "Oregon"), the acknowledgement checkbox with Space, and Place simulated order. Every step uses Tab and Enter, Space or typing, and there are no clicks.
+  - At every focus stop it asserts `:focus-visible` with an outline or ring, and that the stock dropped by 2.
+  - A control test plants a button with its outline removed and confirms the check reports it.
+  - The spec runs on desktop Chromium only, through `testIgnore` on mobile, because phones have no Tab key.
+- **Result:** the whole journey worked with the keyboard, with visible focus at every stop, so no app change was needed. That is reported as a pass, not a fix.
+- **Not covered:** a manual screen-reader audit. TEST_RESULTS says so.
+- **Checks:** `npm run lint` pass · `npm run typecheck` pass · `npm test` pass (394 tests) · `npm run build` pass · `npm run test:e2e` pass (181 tests on three projects), run once.
+- **PR:** [#95](https://github.com/harryfisher18/mero-moss-commerce/pull/95)
+- **Next:** #49 still needs a Shopify development store and token from the owner. The remaining documented gaps are the merchant console on WebKit, Firefox, and a manual screen-reader audit (which needs a person).
+
 ## 2026-12-02: Issues #92 and #90, E2E stability on WebKit and the database lock
 
 - **Previous cycle:** #89 merged as `44ce018` (PR #91). Its PR checks passed, but **main CI then failed**: 2 WebKit storefront tests failed and 1 was flaky with "navigation interrupted". That made it this cycle's top priority. Opened [#92](https://github.com/harryfisher18/mero-moss-commerce/issues/92) (P0).
