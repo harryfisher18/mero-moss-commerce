@@ -64,6 +64,7 @@ Legend: `[x]` merged · `[ ]` not done · `(#n)` GitHub issue
 - [x] main E2E: add-to-cart client refresh races the next navigation on WebKit (#92)
 - [x] Keyboard-only shopper journey with visible focus at every stop (#94)
 - [x] Run the merchant console E2E specs on desktop WebKit (Safari) (#96)
+- [x] Run the storefront E2E specs on desktop Firefox (#98)
 - [ ] Verify the Shopify adapter against an authorized development store (#49, blocked: needs a store and credentials from the owner)
 
 ## Mandatory journeys (acceptance gates)

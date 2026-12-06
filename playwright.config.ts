@@ -63,6 +63,12 @@ export default defineConfig({
       use: { ...devices["Desktop Safari"] },
       testMatch: CONSOLE_SPECS,
     },
+    // Gecko, the third browser engine. Storefront specs plus the keyboard-only journey.
+    {
+      name: "desktop-firefox",
+      use: { ...devices["Desktop Firefox"] },
+      testMatch: [...STOREFRONT_SPECS, "keyboard-journey.spec.ts"],
+    },
     {
       name: "mobile-webkit",
       use: { ...devices["iPhone 15"] },

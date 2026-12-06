@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { DemoNotice } from "@/components/store/demo-notice";
+import { RouteFocus } from "@/components/store/route-focus";
 import { StoreAnnouncement } from "@/components/store/store-branding";
 import { StoreFooter } from "@/components/store/store-footer";
 import { StoreHeader } from "@/components/store/store-header";
@@ -18,10 +19,15 @@ export default function StoreLayout({ children }: LayoutProps<"/">) {
         <StoreAnnouncement />
       </Suspense>
       <StoreHeader />
-      <main id="main" className="flex-1">
+      {/* Focus target for the skip link and for page changes. Not a Tab stop. */}
+      <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         {children}
       </main>
       <StoreFooter />
+      {/* usePathname is request data, so it needs its own Suspense boundary. */}
+      <Suspense fallback={null}>
+        <RouteFocus targetId="main" />
+      </Suspense>
     </>
   );
 }
