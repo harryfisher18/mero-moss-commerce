@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { checkout, signInAsMerchant, stockOf, visible } from "./helpers";
 
 const NAPKINS_OAT = "var_mm-tk-lns-oat"; // Linen Napkins (Set of 4), Oat, $36.00

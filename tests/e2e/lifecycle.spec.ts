@@ -1,12 +1,6 @@
-import { expect, type Page, test } from "@playwright/test";
-import {
-  addToCart,
-  checkout,
-  query,
-  signInAsMerchant,
-  visible,
-  gotoAfterCartChange,
-} from "./helpers";
+import { type Page } from "@playwright/test";
+import { expect, test } from "./fixtures";
+import { addToCart, checkout, query, signInAsMerchant, visible } from "./helpers";
 
 const PLATE_PATH = "/products/stoneware-dinner-plate?variant=var_mm-tk-sdp-chk";
 
@@ -105,7 +99,7 @@ test.describe("consent-gated lifecycle journeys", () => {
   }) => {
     const email = uniqueEmail("cart");
     await addToCart(page, PLATE_PATH, 2);
-    await gotoAfterCartChange(page, "/cart");
+    await page.goto("/cart");
     const form = visible(page, "cart-reminder");
     const status = form.getByTestId("cart-reminder-status");
 

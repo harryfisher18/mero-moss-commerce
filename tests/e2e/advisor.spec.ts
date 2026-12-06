@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { query, signInAsMerchant, visible } from "./helpers";
 
 const usd = (minor: number) =>

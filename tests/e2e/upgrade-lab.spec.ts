@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { addToCart, checkout, query, signInAsMerchant, visible } from "./helpers";
 
 const BIN = "linen-storage-bin"; // Oat in stock at $28.00; Moss sold out

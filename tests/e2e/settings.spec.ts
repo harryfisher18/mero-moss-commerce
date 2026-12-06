@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { addToCart, checkout, DEMO_MERCHANT, query, signInAsMerchant, visible } from "./helpers";
 
 const count = (table: string) =>

@@ -1,4 +1,5 @@
-import { expect, type Locator, test } from "@playwright/test";
+import { type Locator } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { DEMO_MERCHANT, query, visible } from "./helpers";
 
 const STAND = "prod_oak-monitor-stand";

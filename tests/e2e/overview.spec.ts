@@ -1,4 +1,5 @@
-import { expect, type Page, test } from "@playwright/test";
+import { type Page } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { DEMO_MERCHANT, query, visible } from "./helpers";
 
 const count = (sql: string) => query((db) => Number(db.prepare(sql).get()?.n));

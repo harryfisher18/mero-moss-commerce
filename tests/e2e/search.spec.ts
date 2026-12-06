@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { query, visible } from "./helpers";
 
 const DRAFT = "prod_oak-wall-hook-rail";

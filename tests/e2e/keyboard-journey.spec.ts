@@ -1,4 +1,5 @@
-import { expect, type Locator, type Page, test } from "@playwright/test";
+import { type Locator, type Page } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { stockOf } from "./helpers";
 
 const MASK = "var_mm-tr-ssm-chr"; // Silk Sleep Mask, Charcoal

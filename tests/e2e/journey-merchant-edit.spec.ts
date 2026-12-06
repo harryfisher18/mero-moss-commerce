@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { addToCart, DEMO_MERCHANT, query, signInAsMerchant, visible } from "./helpers";
 
 const LAMP = "prod_brass-task-lamp";

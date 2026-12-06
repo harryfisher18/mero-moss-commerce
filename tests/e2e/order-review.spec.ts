@@ -1,4 +1,5 @@
-import { expect, type Page, test } from "@playwright/test";
+import { type Page } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { addToCart, checkout, query, signInAsMerchant, visible } from "./helpers";
 
 // Plenty of stock, and not used by the stock-sensitive specs.

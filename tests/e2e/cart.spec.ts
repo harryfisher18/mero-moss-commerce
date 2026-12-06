@@ -1,6 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
-import { expect, type Page, test } from "@playwright/test";
-import { gotoAfterCartChange } from "./helpers";
+import { type Page } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 const E2E_DB_PATH = ".data/e2e.db";
 
@@ -22,7 +22,7 @@ function setInventory(variantId: string, quantity: number) {
 
 async function addToCart(page: Page, path: string, quantity: number) {
   // The previous step may have been a cart change, so this navigation can race its refresh.
-  await gotoAfterCartChange(page, path);
+  await page.goto(path);
   await addForm(page).getByLabel("Quantity").fill(String(quantity));
   await addForm(page).getByRole("button", { name: "Add to cart" }).click();
 }
@@ -109,7 +109,7 @@ test.describe("cart", () => {
 
     setInventory(variant, 1);
     try {
-      await gotoAfterCartChange(page, "/cart");
+      await page.goto("/cart");
       const line = page.locator("[data-testid=cart-line]:visible");
       await expect(line).toContainText("Only 1 available now.");
       await expect(line.getByTestId("line-total")).toHaveText("$26.00");

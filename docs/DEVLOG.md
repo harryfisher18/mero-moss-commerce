@@ -4,6 +4,17 @@ Newest entries first. Every `/pr-test` cycle adds one entry: date, issue, summar
 
 ---
 
+## 2026-12-07: Issue #96, merchant console on desktop WebKit
+
+- **Previous cycle:** #94 merged as `311bef3` (PR #95) through auto-merge. Main CI then passed all three jobs.
+- **Selection:** the only open issue, #49, is blocked on the owner. TEST_RESULTS listed "merchant console specs on WebKit" as not covered. Opened [#96](https://github.com/harryfisher18/mero-moss-commerce/issues/96).
+- **Implemented:** a `desktop-webkit` Playwright project (the Desktop Safari profile) running the 13 merchant console specs: sign-in, overview, order review, Journeys 2, 3 and 4b, integrations, lifecycle, analytics and CSV export, settings, catalog health, and the Upgrade Lab.
+- **Result:** all 40 tests passed on the first local desktop WebKit run, with no Safari-only app bugs found. The cookie fix from #89 already covers merchant sign-in on local production builds.
+- **Checks:** `npm run lint` pass · `npm run typecheck` pass · `npm test` unchanged (no code change) · `npm run build` pass · `npm run test:e2e` pass (221 tests on four projects, 8.3 min locally). CI's E2E job now runs about 40 more tests.
+- **CI round 1:** 2 tests failed and 2 were flaky on desktop-webkit, all with "navigation interrupted" (catalog health, Journey 2, and order review twice). This is the same WebKit behaviour as #92: a page.goto started while the app soft-refreshes after a Server Action, here a merchant save or a checkout. It did not reproduce locally. Rather than patching more call sites, all 25 specs now import test and expect from `tests/e2e/fixtures.ts`. Its page.goto retries up to twice, only on that one error. The per-site gotoAfterCartChange from #92 is removed, because the fixture covers it everywhere. No assertion and no app code changed.
+- **PR:** [#97](https://github.com/harryfisher18/mero-moss-commerce/pull/97)
+- **Next:** #49 still needs a Shopify development store and token from the owner. The remaining documented gaps are Firefox, and a manual screen-reader audit (which needs a person).
+
 ## 2026-12-02: Issue #94, keyboard-only shopper journey
 
 - **Previous cycle:** #92 and #90 merged as `560b866` (PR #93) through auto-merge. Main CI then passed all three jobs.
