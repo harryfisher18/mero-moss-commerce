@@ -3,6 +3,23 @@ import { defineConfig, devices } from "@playwright/test";
 const PORT = 3100;
 const E2E_DB_PATH = ".data/e2e.db";
 
+/** Merchant console specs, also run on desktop WebKit (Safari on a Mac). */
+const CONSOLE_SPECS = [
+  "admin.spec.ts",
+  "overview.spec.ts",
+  "order-review.spec.ts",
+  "journey-merchant-edit.spec.ts",
+  "journey-content-studio.spec.ts",
+  "journey-order-automation.spec.ts",
+  "integrations.spec.ts",
+  "lifecycle.spec.ts",
+  "analytics.spec.ts",
+  "analytics-export.spec.ts",
+  "settings.spec.ts",
+  "catalog-health.spec.ts",
+  "upgrade-lab.spec.ts",
+];
+
 /** Shopper-facing specs, also run on WebKit. */
 const STOREFRONT_SPECS = [
   "journey-shopper-to-order.spec.ts",
@@ -40,6 +57,12 @@ export default defineConfig({
     },
     // Safari's engine on an iPhone. Storefront specs only: these are the pages iPhone shoppers
     // use, and running everything a third time would double the E2E time for little gain.
+    // Safari on a Mac, where merchants run the console.
+    {
+      name: "desktop-webkit",
+      use: { ...devices["Desktop Safari"] },
+      testMatch: CONSOLE_SPECS,
+    },
     {
       name: "mobile-webkit",
       use: { ...devices["iPhone 15"] },
