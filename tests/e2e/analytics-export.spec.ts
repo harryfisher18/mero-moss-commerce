@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { query, signInAsMerchant, visible } from "./helpers";
 
 const parse = (csv: string) =>

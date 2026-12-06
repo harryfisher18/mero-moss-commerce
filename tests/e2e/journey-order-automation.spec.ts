@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { addToCart, checkout, query, signInAsMerchant, visible } from "./helpers";
 
 const BIN = "var_mm-ho-lsb-oat"; // Linen Storage Bin, Oat: $28.00, stock 30

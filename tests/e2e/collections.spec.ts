@@ -1,4 +1,5 @@
-import { expect, type Page, test } from "@playwright/test";
+import { type Page } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 // With Cache Components, Next keeps recently visited routes mounted but hidden (React
 // <Activity>), so locators target the visible route only.

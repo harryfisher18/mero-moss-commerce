@@ -1,5 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
-import { expect, type Page, test } from "@playwright/test";
+import { type Page } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 // Same isolated database the E2E web server uses (see playwright.config.ts).
 const E2E_DB_PATH = ".data/e2e.db";

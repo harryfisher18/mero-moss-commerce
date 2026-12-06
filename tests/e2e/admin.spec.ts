@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { addToCart, checkout, DEMO_MERCHANT, signInAsMerchant, stockOf, visible } from "./helpers";
 
 const JAR_2L = "var_mm-tk-gpj-20"; // Glass Pantry Jar, 2 L

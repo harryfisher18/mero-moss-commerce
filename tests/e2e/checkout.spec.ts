@@ -1,6 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
-import { expect, type Page, test } from "@playwright/test";
-import { gotoAfterCartChange } from "./helpers";
+import { type Page } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 const E2E_DB_PATH = ".data/e2e.db";
 const JAR_1L = "var_mm-tk-gpj-10"; // Glass Pantry Jar, 1 L, $18.00
@@ -35,7 +35,7 @@ const checkoutForm = (page: Page) => page.locator("[data-testid=checkout-form]:v
 
 async function addToCart(page: Page, path: string, quantity: number) {
   // The previous step may have been a cart change, so this navigation can race its refresh.
-  await gotoAfterCartChange(page, path);
+  await page.goto(path);
   await addForm(page).getByLabel("Quantity").fill(String(quantity));
   await addForm(page).getByRole("button", { name: "Add to cart" }).click();
   await expect(addForm(page).getByRole("status")).toContainText("Added to your cart.");
@@ -58,7 +58,7 @@ test.describe("demo checkout", () => {
     const ordersBefore = orderCount();
 
     await addToCart(page, `/products/glass-pantry-jar?variant=${JAR_1L}`, 2);
-    await gotoAfterCartChange(page, "/cart");
+    await page.goto("/cart");
     await page.getByRole("link", { name: "Continue to checkout" }).click();
     await expect(page).toHaveURL(/\/checkout$/);
 
@@ -104,7 +104,7 @@ test.describe("demo checkout", () => {
   test("invalid details show field errors and create no order", async ({ page }) => {
     const ordersBefore = orderCount();
     await addToCart(page, `/products/cedar-drawer-blocks`, 1);
-    await gotoAfterCartChange(page, "/checkout");
+    await page.goto("/checkout");
 
     const form = checkoutForm(page);
     await form.getByLabel("Email", { exact: true }).fill("not-an-email");
@@ -126,7 +126,7 @@ test.describe("demo checkout", () => {
     const ordersBefore = orderCount();
     const original = stockOf(CEDAR);
     await addToCart(page, `/products/cedar-drawer-blocks`, 2);
-    await gotoAfterCartChange(page, "/checkout");
+    await page.goto("/checkout");
     await fillShipping(page);
 
     setStock(CEDAR, 0);
