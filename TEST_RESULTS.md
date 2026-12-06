@@ -4,15 +4,15 @@ What has actually been run against Mero & Moss, and what those runs do not prove
 
 ## Latest full run
 
-Run on 2026-12-07 on Windows, on the branch for issue #96, based on `311bef3`.
+Run on 2026-12-07 on Windows, on the branch for issue #98, based on `068916b`.
 
-| Command             | What it covers                                                                      | Result                                                                                                                                    |
-| ------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run lint`      | ESLint and Prettier                                                                 | Pass                                                                                                                                      |
-| `npm run typecheck` | Strict TypeScript                                                                   | Pass                                                                                                                                      |
-| `npm test`          | Domain rules and integration tests against real SQLite                              | Pass, 394 tests in 43 files                                                                                                               |
-| `npm run build`     | Production build                                                                    | Pass                                                                                                                                      |
-| `npm run test:e2e`  | Playwright: Chromium (desktop and mobile), and WebKit (iPhone) for storefront specs | Pass, 221 tests (76 on desktop Chromium, 75 on mobile Chromium, 40 console tests on desktop WebKit, 30 storefront tests on mobile WebKit) |
+| Command             | What it covers                                                                      | Result                                                                                                                                                                                         |
+| ------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run lint`      | ESLint and Prettier                                                                 | Pass                                                                                                                                                                                           |
+| `npm run typecheck` | Strict TypeScript                                                                   | Pass                                                                                                                                                                                           |
+| `npm test`          | Domain rules and integration tests against real SQLite                              | Pass, 394 tests in 43 files                                                                                                                                                                    |
+| `npm run build`     | Production build                                                                    | Pass                                                                                                                                                                                           |
+| `npm run test:e2e`  | Playwright: Chromium (desktop and mobile), and WebKit (iPhone) for storefront specs | Pass, 252 tests (76 on desktop Chromium, 75 on mobile Chromium, 40 console tests on desktop WebKit, 30 storefront tests on mobile WebKit, 32 storefront and keyboard tests on desktop Firefox) |
 
 The browser tests cover the four mandatory journeys, the demo tour in [DEMO_TOUR.md](DEMO_TOUR.md), and the accessibility scans below.
 
@@ -100,7 +100,7 @@ Each hard acceptance gate from the product requirements, with the evidence that 
 
 - **External services:** Shopify and Claude have only been tested against stand-ins. See [INTEGRATION_STATUS.md](INTEGRATION_STATUS.md).
 - **Integration states:** the `CONFIGURED`, `CONNECTED_VERIFIED` and `ERROR` displays are covered by unit tests of their logic. The browser tests run with no credentials, so they see `DEMO` only.
-- **Browsers:** Chromium on desktop and mobile for every spec. WebKit, Safari's engine, with iPhone emulation for the storefront specs: the shopper journey, collections, product, cart, checkout, search, help and advisor (#89). The merchant console specs also run on desktop WebKit, Safari's desktop profile (#96). Not covered: Firefox, and real Safari on real devices. Playwright's WebKit is close to Safari, but not identical.
+- **Browsers:** Chromium on desktop and mobile for every spec. WebKit, Safari's engine, with iPhone emulation for the storefront specs: the shopper journey, collections, product, cart, checkout, search, help and advisor (#89). The merchant console specs also run on desktop WebKit, Safari's desktop profile (#96). The storefront specs and the keyboard-only journey also run on desktop Firefox (#98). Not covered: merchant console specs on Firefox, Firefox on Android, and real Safari on real devices. Playwright's WebKit is close to Safari, but not identical.
 - **Assistive technology:** `keyboard-journey.spec.ts` places an order with the keyboard only (Tab, Enter, Space and typing, no clicks) on desktop Chromium. It checks that every control focused on the way shows a visible focus indicator, and a control test proves that check can fail (#94). No manual screen-reader audit (VoiceOver, NVDA) has been done. Announcements, reading order and how forms sound still need a person to check.
 - **Load:** no load or concurrency testing beyond first-open database safety. The demo runs on SQLite on one server.
 - **Deployment:** no production deployment has been made or tested.

@@ -34,6 +34,10 @@ async function focusStop(page: Page): Promise<FocusStop> {
  * the way must show visible focus. Fails if the target cannot be reached within `max` presses.
  */
 async function tabTo(page: Page, target: Locator, max = 80): Promise<void> {
+  // A keyboard user tabs to what they can see. Streamed content must have arrived first:
+  // Firefox does not wrap Tab back to the top, so tabbing past content still loading strands
+  // focus at the end of the page.
+  await expect(target).toBeVisible();
   const invisible: string[] = [];
   for (let i = 0; i < max; i++) {
     await page.keyboard.press("Tab");
@@ -68,10 +72,13 @@ test("a shopper can place an order with only the keyboard, seeing focus at every
   await tabTo(page, nav.getByRole("link", { name: "Travel" }));
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/collections\/travel-essentials$/);
+  // A page change puts focus at the start of the main content, as a full page load would.
+  await expect(page.locator("main")).toBeFocused();
 
   await tabTo(page, page.getByRole("link", { name: "Silk Sleep Mask" }).first());
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/products\/silk-sleep-mask/);
+  await expect(page.locator("main")).toBeFocused();
 
   const detail = page.locator("[data-testid=product-detail]:visible");
   await tabTo(page, detail.getByRole("link", { name: /^Charcoal/ }));
